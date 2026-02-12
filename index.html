@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Narrative Encounter Engine</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main>
+    <h1>Narrative Encounter Engine</h1>
+    <p class="subtitle">System-agnostic, offline-first scene generation powered by JSON packs.</p>
+
+    <section>
+      <h2>Rules Pack</h2>
+      <div id="rules-meta"></div>
+      <div class="defense-rename">
+        <label for="defense-id">Defense ID</label>
+        <select id="defense-id"></select>
+        <label for="defense-label">New Label</label>
+        <input id="defense-label" placeholder="Enter new label" />
+        <button id="rename-defense">Rename Defense</button>
+      </div>
+    </section>
+
+    <section>
+      <h2>Create Scene</h2>
+      <button id="create-combat">Generate Combat Scene</button>
+      <button id="create-progress">Generate Progress Scene</button>
+    </section>
+
+    <section>
+      <h2>Current Scene</h2>
+      <pre id="scene-output"></pre>
+      <div class="exports">
+        <button id="export-json">Export JSON</button>
+        <button id="export-print">Export Print HTML</button>
+        <button id="export-vtt">Export VTT Payload</button>
+      </div>
+      <pre id="export-output"></pre>
+    </section>
+  </main>
+
+  <script type="module" src="./src/ui/app.js"></script>
+</body>
+</html>

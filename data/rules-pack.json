@@ -1,0 +1,114 @@
+{
+  "meta": {
+    "id": "generic-core",
+    "name": "Generic Encounter Rules",
+    "version": "1.0.0",
+    "author": "Tempest",
+    "description": "System-agnostic baseline rules"
+  },
+  "attributes": [
+    { "id": "might", "label": "Might", "min": 0, "max": 10, "integer": true },
+    { "id": "agility", "label": "Agility", "min": 0, "max": 10, "integer": true },
+    { "id": "focus", "label": "Focus", "min": 0, "max": 10, "integer": true }
+  ],
+  "resources": [
+    { "id": "guard", "label": "Guard" }
+  ],
+  "derivedStats": [
+    { "id": "defense_body", "label": "Body Defense", "category": "defense", "formula": "base + might + floor(guard/2)" },
+    { "id": "defense_reflex", "label": "Reflex Defense", "category": "defense", "formula": "base + agility" },
+    { "id": "initiative", "label": "Initiative", "category": "combat", "formula": "round((agility + focus)/2)" }
+  ],
+  "defenseSystem": {
+    "baseValue": 10,
+    "defenseIds": ["defense_body", "defense_reflex"],
+    "allowRenameInUI": true
+  },
+  "turnModel": {
+    "id": "standard-round",
+    "phases": [
+      { "id": "players", "label": "Players", "side": "players", "actionsPerActor": 1, "ordering": "initiative" },
+      { "id": "npcs", "label": "NPCs", "side": "npcs", "actionsPerActor": 1, "ordering": "initiative" }
+    ],
+    "reactionsPerActorPerRound": 1
+  },
+  "narrativeMechanic": {
+    "enabled": true,
+    "triggerName": "Twist Check",
+    "outcomes": {
+      "positive": { "id": "advantage", "label": "Advantage", "effectKeys": ["momentum"] },
+      "negative": { "id": "setback", "label": "Setback", "effectKeys": ["complication"] }
+    },
+    "effectCatalog": [
+      { "key": "momentum", "label": "Momentum" },
+      { "key": "complication", "label": "Complication" }
+    ]
+  },
+  "encounterBalance": {
+    "type": "threatBudget",
+    "roles": [
+      { "id": "skirmisher", "label": "Skirmisher", "baseThreat": 1 },
+      { "id": "brute", "label": "Brute", "baseThreat": 1.5 },
+      { "id": "leader", "label": "Leader", "baseThreat": 2 }
+    ],
+    "scaling": {
+      "method": "linear",
+      "increaseMultiplierPerTier": 0.25,
+      "decreaseMultiplierPerTier": 0.2,
+      "rounding": "nearestQuarter"
+    },
+    "difficultyBands": [
+      { "id": "normal", "label": "Normal", "multiplier": 1 },
+      { "id": "hard", "label": "Hard", "multiplier": 1.25 }
+    ],
+    "baselineTarget": {
+      "method": "partySize",
+      "perPC": 1
+    }
+  },
+  "sceneTypes": [
+    {
+      "id": "combat",
+      "label": "Combat Encounter",
+      "mode": "combat",
+      "features": { "usesAdversaries": true, "usesThreatBudget": true }
+    },
+    {
+      "id": "progress",
+      "label": "Progress Challenge",
+      "mode": "progress",
+      "features": { "usesAdversaries": false, "usesProgressTrack": true, "usesClock": true }
+    }
+  ],
+  "generators": {
+    "sceneTemplates": [
+      {
+        "id": "ambush",
+        "label": "Roadside Ambush",
+        "sceneTypeId": "combat",
+        "weight": 2,
+        "generation": {
+          "adversaryPlan": { "strategy": "budgetFill", "allowedRoleIds": ["skirmisher", "brute"] },
+          "promptTables": { "positiveTableId": "pos", "negativeTableId": "neg", "twistTableId": "twist" }
+        }
+      },
+      {
+        "id": "ritual",
+        "label": "Unstable Ritual",
+        "sceneTypeId": "progress",
+        "weight": 1,
+        "generation": {
+          "progressPlan": { "successThresholdFormula": "partySize + tier + 2", "failureThresholdFormula": "max(2, tier)" },
+          "clockPlan": { "enabled": true, "segmentsFormula": "clamp(partySize + 2, 4, 8)" },
+          "promptTables": { "positiveTableId": "pos", "negativeTableId": "neg", "twistTableId": "twist" }
+        }
+      }
+    ]
+  },
+  "ui": {
+    "labels": {
+      "defense_body": "Body Defense",
+      "defense_reflex": "Reflex Defense"
+    }
+  }
+}
