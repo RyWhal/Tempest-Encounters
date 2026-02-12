@@ -1,0 +1,49 @@
+{
+  "adversaries": [
+    {
+      "id": "raider",
+      "name": "Raider",
+      "tier": 1,
+      "roleId": "skirmisher",
+      "tags": ["humanoid"],
+      "stats": { "might": 2, "agility": 3, "focus": 1 },
+      "actions": [{ "name": "Quick Strike", "text": "Deal light damage and reposition." }],
+      "traits": ["Mobile"]
+    },
+    {
+      "id": "enforcer",
+      "name": "Enforcer",
+      "tier": 2,
+      "roleId": "brute",
+      "tags": ["humanoid"],
+      "stats": { "might": 4, "agility": 1, "focus": 2 },
+      "actions": [{ "name": "Heavy Swing", "text": "Deal heavy damage to one target." }],
+      "traits": ["Durable"]
+    }
+  ],
+  "promptTables": [
+    {
+      "id": "pos",
+      "label": "Positive Twists",
+      "entries": [
+        { "weight": 1, "text": "A hidden ally appears with useful intel." },
+        { "weight": 1, "text": "The environment offers clear tactical advantage." }
+      ]
+    },
+    {
+      "id": "neg",
+      "label": "Negative Twists",
+      "entries": [
+        { "weight": 1, "text": "A loud alarm draws unwanted attention." },
+        { "weight": 1, "text": "Supplies run low at a critical moment." }
+      ]
+    },
+    {
+      "id": "twist",
+      "label": "Twist Prompts",
+      "entries": [
+        { "weight": 1, "text": "A neutral faction intervenes with competing goals." }
+      ]
+    }
+  ]
+}
