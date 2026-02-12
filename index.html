@@ -12,7 +12,7 @@
     <p class="subtitle">System-agnostic, offline-first scene generation powered by JSON packs.</p>
 
     <section>
-      <h2>Rules Pack</h2>
+      <h2>Step 1 — Rules Pack</h2>
       <div id="rules-meta"></div>
       <div class="defense-rename">
         <label for="defense-id">Defense ID</label>
@@ -24,13 +24,14 @@
     </section>
 
     <section>
-      <h2>Create Scene</h2>
+      <h2>Step 2 — Generate Scene</h2>
+      <p id="step-2-status" class="step-status">Waiting for Rules Pack to load…</p>
       <button id="create-combat">Generate Combat Scene</button>
       <button id="create-progress">Generate Progress Scene</button>
     </section>
 
     <section>
-      <h2>Current Scene</h2>
+      <h2>Step 3 — Review & Export</h2>
       <pre id="scene-output"></pre>
       <div class="exports">
         <button id="export-json">Export JSON</button>

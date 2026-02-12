@@ -12,6 +12,10 @@ A static, offline-first, system-agnostic encounter generation engine driven enti
 - Scene section regeneration.
 - Export formats: JSON, printable HTML, and VTT payload.
 - UI defense label rename flow with propagation.
+- Guided 3-step UI workflow:
+  1. Load rules pack
+  2. Generate scene
+  3. Review/export
 - Service worker for offline caching.
 
 ## Run

@@ -17,6 +17,18 @@ const defenseIdEl = document.querySelector('#defense-id');
 const defenseLabelEl = document.querySelector('#defense-label');
 const sceneOutputEl = document.querySelector('#scene-output');
 const exportOutputEl = document.querySelector('#export-output');
+const step2StatusEl = document.querySelector('#step-2-status');
+
+const createCombatBtn = document.querySelector('#create-combat');
+const createProgressBtn = document.querySelector('#create-progress');
+
+function setStep2Ready(ready) {
+  createCombatBtn.disabled = !ready;
+  createProgressBtn.disabled = !ready;
+  step2StatusEl.textContent = ready
+    ? 'Rules loaded. Choose a scene type to generate.'
+    : 'Waiting for Rules Pack to load…';
+}
 
 async function loadPacks() {
   const [rules, content] = await Promise.all([
@@ -28,12 +40,14 @@ async function loadPacks() {
   const contentValidation = validateContentPack(content);
   if (!rulesValidation.valid || !contentValidation.valid) {
     rulesMetaEl.textContent = [...rulesValidation.errors, ...contentValidation.errors].join('\n');
+    setStep2Ready(false);
     return;
   }
 
   state.rules = rules;
   state.content = content;
   renderRulesMeta();
+  setStep2Ready(true);
 }
 
 function renderRulesMeta() {
@@ -58,7 +72,7 @@ document.querySelector('#rename-defense').addEventListener('click', () => {
   if (state.scene) renderScene();
 });
 
-document.querySelector('#create-combat').addEventListener('click', () => {
+createCombatBtn.addEventListener('click', () => {
   state.scene = generateScene({
     rules: state.rules,
     content: state.content,
@@ -68,7 +82,7 @@ document.querySelector('#create-combat').addEventListener('click', () => {
   renderScene();
 });
 
-document.querySelector('#create-progress').addEventListener('click', () => {
+createProgressBtn.addEventListener('click', () => {
   state.scene = generateScene({
     rules: state.rules,
     content: state.content,
@@ -91,5 +105,6 @@ if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('./sw.js');
 }
 
+setStep2Ready(false);
 loadPacks();
 renderScene();
